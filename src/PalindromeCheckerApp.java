@@ -1,9 +1,8 @@
 import java.util.*;
 
-// UC11: Object Oriented Palindrome Service
+// ================= UC11: OOP Palindrome Service =================
 class PalindromeChecker {
 
-    // Encapsulated method
     public boolean checkPalindrome(String str) {
 
         String normalized = str.replaceAll("\\s+", "").toLowerCase();
@@ -13,9 +12,11 @@ class PalindromeChecker {
         int end = arr.length - 1;
 
         while (start < end) {
+
             if (arr[start] != arr[end]) {
                 return false;
             }
+
             start++;
             end--;
         }
@@ -24,10 +25,64 @@ class PalindromeChecker {
     }
 }
 
-public class UseCase11PalindromeCheckerApp {
+// ================= UC12: Strategy Pattern =================
+interface PalindromeStrategy {
+    boolean isPalindrome(String str);
+}
 
-    // Node class for UC8
+// Stack Strategy
+class StackStrategy implements PalindromeStrategy {
+
+    public boolean isPalindrome(String str) {
+
+        Stack<Character> stack = new Stack<>();
+
+        for (char c : str.toCharArray()) {
+            stack.push(c);
+        }
+
+        for (char c : str.toCharArray()) {
+
+            if (c != stack.pop()) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+// Deque Strategy
+class DequeStrategy implements PalindromeStrategy {
+
+    public boolean isPalindrome(String str) {
+
+        Deque<Character> deque = new LinkedList<>();
+
+        for (char c : str.toCharArray()) {
+            deque.addLast(c);
+        }
+
+        while (deque.size() > 1) {
+
+            char front = deque.removeFirst();
+            char rear = deque.removeLast();
+
+            if (front != rear) {
+                return false;
+            }
+        }
+
+        return true;
+    }
+}
+
+// ================= MAIN APPLICATION =================
+public class UseCase12PalindromeCheckerApp {
+
+    // Node for Linked List (UC8)
     static class Node {
+
         char data;
         Node next;
 
@@ -37,14 +92,16 @@ public class UseCase11PalindromeCheckerApp {
         }
     }
 
-    // UC1: Two Pointer
+    // ================= UC1 =================
     public static Boolean PalindromeChecker1(String str) {
 
         int j = str.length() - 1;
 
         for (int i = 0; i < str.length(); i++) {
-            if (str.charAt(i) != str.charAt(j))
+
+            if (str.charAt(i) != str.charAt(j)) {
                 return false;
+            }
 
             j--;
         }
@@ -52,7 +109,7 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
-    // UC2: Reverse String
+    // ================= UC2 =================
     public static Boolean PalindromeChecker2(String str) {
 
         String reversed = "";
@@ -64,7 +121,7 @@ public class UseCase11PalindromeCheckerApp {
         return str.equals(reversed);
     }
 
-    // UC3: Char Array
+    // ================= UC3 =================
     public static Boolean PalindromeChecker3(String str) {
 
         char[] arr = str.toCharArray();
@@ -85,7 +142,7 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
-    // UC4: Stack
+    // ================= UC4 =================
     public static Boolean PalindromeChecker4(String str) {
 
         Stack<Character> stack = new Stack<>();
@@ -104,18 +161,16 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
-    // UC5: Queue + Stack
+    // ================= UC5 =================
     public static Boolean PalindromeChecker5(String str) {
 
         Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
-        for (int i = 0; i < str.length(); i++) {
+        for (char c : str.toCharArray()) {
 
-            char ch = str.charAt(i);
-
-            queue.add(ch);
-            stack.push(ch);
+            queue.add(c);
+            stack.push(c);
         }
 
         while (!queue.isEmpty()) {
@@ -128,13 +183,13 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
-    // UC6: Deque
+    // ================= UC6 =================
     public static Boolean PalindromeChecker6(String str) {
 
         Deque<Character> deque = new LinkedList<>();
 
-        for (int i = 0; i < str.length(); i++) {
-            deque.addLast(str.charAt(i));
+        for (char c : str.toCharArray()) {
+            deque.addLast(c);
         }
 
         while (deque.size() > 1) {
@@ -150,7 +205,7 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
-    // UC8: Linked List Palindrome
+    // ================= UC8 =================
     public static Boolean PalindromeChecker8(String str) {
 
         if (str.length() == 0)
@@ -160,6 +215,7 @@ public class UseCase11PalindromeCheckerApp {
         Node temp = head;
 
         for (int i = 1; i < str.length(); i++) {
+
             temp.next = new Node(str.charAt(i));
             temp = temp.next;
         }
@@ -199,7 +255,7 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
-    // UC9: Recursion
+    // ================= UC9 =================
     public static Boolean PalindromeChecker9(String str, int start, int end) {
 
         if (start >= end)
@@ -211,7 +267,7 @@ public class UseCase11PalindromeCheckerApp {
         return PalindromeChecker9(str, start + 1, end - 1);
     }
 
-    // UC10: Ignore case & spaces
+    // ================= UC10 =================
     public static Boolean PalindromeChecker10(String str) {
 
         String normalized = str.replaceAll("\\s+", "").toLowerCase();
@@ -232,6 +288,7 @@ public class UseCase11PalindromeCheckerApp {
         return true;
     }
 
+    // ================= MAIN =================
     public static void main(String[] args) {
 
         System.out.println("Welcome to the Palindrome Checker Management System");
@@ -253,9 +310,26 @@ public class UseCase11PalindromeCheckerApp {
         System.out.println("UC9: " + PalindromeChecker9(str, 0, str.length() - 1));
         System.out.println("UC10: " + PalindromeChecker10(str));
 
-        // UC11 OOP Service
+        // UC11 OOP
         PalindromeChecker service = new PalindromeChecker();
         System.out.println("UC11: " + service.checkPalindrome(str));
+
+        // ================= UC12 Strategy Pattern =================
+        System.out.println("\nChoose Strategy:");
+        System.out.println("1. Stack Strategy");
+        System.out.println("2. Deque Strategy");
+
+        int choice = sc.nextInt();
+
+        PalindromeStrategy strategy;
+
+        if (choice == 1) {
+            strategy = new StackStrategy();
+        } else {
+            strategy = new DequeStrategy();
+        }
+
+        System.out.println("UC12 Strategy Result: " + strategy.isPalindrome(str));
 
         sc.close();
     }
