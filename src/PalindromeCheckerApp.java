@@ -1,8 +1,8 @@
 import java.util.*;
 
-public class PalindromeCheckerApp {
+public class UseCase10PalindromeCheckerApp {
 
-    // Node class for UC8 Linked List
+    // Node class for Linked List (UC8)
     static class Node {
         char data;
         Node next;
@@ -14,10 +14,9 @@ public class PalindromeCheckerApp {
     }
 
     public static Boolean PalindromeChecker(String str) {
-        int i = 0;
         int j = str.length() - 1;
 
-        for (i = 0; i < str.length(); i++) {
+        for (int i = 0; i < str.length(); i++) {
             if (str.charAt(i) != str.charAt(j))
                 return false;
             j--;
@@ -39,18 +38,16 @@ public class PalindromeCheckerApp {
 
         int start = 0;
         int end = str.length - 1;
-        boolean isPalindrome = true;
 
         while (start < end) {
             if (str[start] != str[end]) {
-                isPalindrome = false;
-                break;
+                return false;
             }
             start++;
             end--;
         }
 
-        return isPalindrome;
+        return true;
     }
 
     public static Boolean PalindromeChecker4(String str) {
@@ -107,16 +104,15 @@ public class PalindromeCheckerApp {
         return true;
     }
 
-    // UC8: Linked List Palindrome Checker
+    // UC8 Linked List Palindrome
     public static Boolean PalindromeChecker8(String str) {
 
-        if (str == null || str.length() == 0)
+        if (str.length() == 0)
             return true;
 
         Node head = new Node(str.charAt(0));
         Node temp = head;
 
-        // Convert string to linked list
         for (int i = 1; i < str.length(); i++) {
             temp.next = new Node(str.charAt(i));
             temp = temp.next;
@@ -125,13 +121,11 @@ public class PalindromeCheckerApp {
         Node slow = head;
         Node fast = head;
 
-        // Find middle
         while (fast != null && fast.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
 
-        // Reverse second half
         Node prev = null;
         Node curr = slow;
 
@@ -142,14 +136,13 @@ public class PalindromeCheckerApp {
             curr = next;
         }
 
-        // Compare halves
         Node first = head;
         Node second = prev;
 
         while (second != null) {
-            if (first.data != second.data) {
+            if (first.data != second.data)
                 return false;
-            }
+
             first = first.next;
             second = second.next;
         }
@@ -157,10 +150,9 @@ public class PalindromeCheckerApp {
         return true;
     }
 
-    // UC9: Recursive Palindrome Checker
+    // UC9 Recursive Palindrome
     public static Boolean PalindromeChecker9(String str, int start, int end) {
 
-        // Base condition
         if (start >= end)
             return true;
 
@@ -168,6 +160,26 @@ public class PalindromeCheckerApp {
             return false;
 
         return PalindromeChecker9(str, start + 1, end - 1);
+    }
+
+    // UC10 Case-Insensitive & Space Ignored Palindrome
+    public static Boolean PalindromeChecker10(String str) {
+
+        // Normalize string
+        String normalized = str.replaceAll("\\s+", "").toLowerCase();
+
+        int start = 0;
+        int end = normalized.length() - 1;
+
+        while (start < end) {
+            if (normalized.charAt(start) != normalized.charAt(end)) {
+                return false;
+            }
+            start++;
+            end--;
+        }
+
+        return true;
     }
 
     public static void main(String[] args) {
@@ -182,27 +194,14 @@ public class PalindromeCheckerApp {
         String str = sc.nextLine();
 
         System.out.println(PalindromeChecker(str));
-        System.out.println("Compare original and reversed\n");
-
         System.out.println(PalindromeChecker2(str));
-        System.out.println();
-
         System.out.println(PalindromeChecker3(str));
-        System.out.println();
-
         System.out.println(PalindromeChecker4(str));
-        System.out.println();
-
         System.out.println(PalindromeChecker5(str));
-        System.out.println();
-
         System.out.println(PalindromeChecker6(str));
-        System.out.println();
-
         System.out.println(PalindromeChecker8(str));
-        System.out.println();
-
         System.out.println(PalindromeChecker9(str, 0, str.length() - 1));
+        System.out.println(PalindromeChecker10(str));
 
         sc.close();
     }
