@@ -12,11 +12,9 @@ class PalindromeChecker {
         int end = arr.length - 1;
 
         while (start < end) {
-
             if (arr[start] != arr[end]) {
                 return false;
             }
-
             start++;
             end--;
         }
@@ -25,12 +23,11 @@ class PalindromeChecker {
     }
 }
 
-// ================= UC12: Strategy Pattern =================
+// ================= UC12 Strategy Pattern =================
 interface PalindromeStrategy {
     boolean isPalindrome(String str);
 }
 
-// Stack Strategy
 class StackStrategy implements PalindromeStrategy {
 
     public boolean isPalindrome(String str) {
@@ -42,7 +39,6 @@ class StackStrategy implements PalindromeStrategy {
         }
 
         for (char c : str.toCharArray()) {
-
             if (c != stack.pop()) {
                 return false;
             }
@@ -52,7 +48,6 @@ class StackStrategy implements PalindromeStrategy {
     }
 }
 
-// Deque Strategy
 class DequeStrategy implements PalindromeStrategy {
 
     public boolean isPalindrome(String str) {
@@ -78,11 +73,10 @@ class DequeStrategy implements PalindromeStrategy {
 }
 
 // ================= MAIN APPLICATION =================
-public class UseCase12PalindromeCheckerApp {
+public class UseCase13PalindromeCheckerApp {
 
-    // Node for Linked List (UC8)
+    // Node for UC8 Linked List
     static class Node {
-
         char data;
         Node next;
 
@@ -147,13 +141,13 @@ public class UseCase12PalindromeCheckerApp {
 
         Stack<Character> stack = new Stack<>();
 
-        for (int i = 0; i < str.length(); i++) {
-            stack.push(str.charAt(i));
+        for (char c : str.toCharArray()) {
+            stack.push(c);
         }
 
-        for (int i = 0; i < str.length(); i++) {
+        for (char c : str.toCharArray()) {
 
-            if (str.charAt(i) != stack.pop()) {
+            if (c != stack.pop()) {
                 return false;
             }
         }
@@ -205,7 +199,7 @@ public class UseCase12PalindromeCheckerApp {
         return true;
     }
 
-    // ================= UC8 =================
+    // ================= UC8 Linked List =================
     public static Boolean PalindromeChecker8(String str) {
 
         if (str.length() == 0)
@@ -215,7 +209,6 @@ public class UseCase12PalindromeCheckerApp {
         Node temp = head;
 
         for (int i = 1; i < str.length(); i++) {
-
             temp.next = new Node(str.charAt(i));
             temp = temp.next;
         }
@@ -255,7 +248,7 @@ public class UseCase12PalindromeCheckerApp {
         return true;
     }
 
-    // ================= UC9 =================
+    // ================= UC9 Recursion =================
     public static Boolean PalindromeChecker9(String str, int start, int end) {
 
         if (start >= end)
@@ -267,7 +260,7 @@ public class UseCase12PalindromeCheckerApp {
         return PalindromeChecker9(str, start + 1, end - 1);
     }
 
-    // ================= UC10 =================
+    // ================= UC10 Ignore Case & Spaces =================
     public static Boolean PalindromeChecker10(String str) {
 
         String normalized = str.replaceAll("\\s+", "").toLowerCase();
@@ -286,6 +279,39 @@ public class UseCase12PalindromeCheckerApp {
         }
 
         return true;
+    }
+
+    // ================= UC13 Performance Comparison =================
+    public static void comparePerformance(String str) {
+
+        System.out.println("\n===== UC13 Performance Comparison =====");
+
+        long start, end;
+
+        start = System.nanoTime();
+        PalindromeChecker1(str);
+        end = System.nanoTime();
+        System.out.println("Two Pointer Method: " + (end - start) + " ns");
+
+        start = System.nanoTime();
+        PalindromeChecker2(str);
+        end = System.nanoTime();
+        System.out.println("Reverse String Method: " + (end - start) + " ns");
+
+        start = System.nanoTime();
+        PalindromeChecker4(str);
+        end = System.nanoTime();
+        System.out.println("Stack Method: " + (end - start) + " ns");
+
+        start = System.nanoTime();
+        PalindromeChecker6(str);
+        end = System.nanoTime();
+        System.out.println("Deque Method: " + (end - start) + " ns");
+
+        start = System.nanoTime();
+        PalindromeChecker9(str, 0, str.length() - 1);
+        end = System.nanoTime();
+        System.out.println("Recursion Method: " + (end - start) + " ns");
     }
 
     // ================= MAIN =================
@@ -310,11 +336,11 @@ public class UseCase12PalindromeCheckerApp {
         System.out.println("UC9: " + PalindromeChecker9(str, 0, str.length() - 1));
         System.out.println("UC10: " + PalindromeChecker10(str));
 
-        // UC11 OOP
+        // UC11
         PalindromeChecker service = new PalindromeChecker();
         System.out.println("UC11: " + service.checkPalindrome(str));
 
-        // ================= UC12 Strategy Pattern =================
+        // UC12 Strategy
         System.out.println("\nChoose Strategy:");
         System.out.println("1. Stack Strategy");
         System.out.println("2. Deque Strategy");
@@ -330,6 +356,9 @@ public class UseCase12PalindromeCheckerApp {
         }
 
         System.out.println("UC12 Strategy Result: " + strategy.isPalindrome(str));
+
+        // UC13 Performance
+        comparePerformance(str);
 
         sc.close();
     }
