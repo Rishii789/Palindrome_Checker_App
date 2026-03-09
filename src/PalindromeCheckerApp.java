@@ -1,8 +1,32 @@
 import java.util.*;
 
-public class UseCase10PalindromeCheckerApp {
+// UC11: Object Oriented Palindrome Service
+class PalindromeChecker {
 
-    // Node class for Linked List (UC8)
+    // Encapsulated method
+    public boolean checkPalindrome(String str) {
+
+        String normalized = str.replaceAll("\\s+", "").toLowerCase();
+        char[] arr = normalized.toCharArray();
+
+        int start = 0;
+        int end = arr.length - 1;
+
+        while (start < end) {
+            if (arr[start] != arr[end]) {
+                return false;
+            }
+            start++;
+            end--;
+        }
+
+        return true;
+    }
+}
+
+public class UseCase11PalindromeCheckerApp {
+
+    // Node class for UC8
     static class Node {
         char data;
         Node next;
@@ -13,36 +37,47 @@ public class UseCase10PalindromeCheckerApp {
         }
     }
 
-    public static Boolean PalindromeChecker(String str) {
+    // UC1: Two Pointer
+    public static Boolean PalindromeChecker1(String str) {
+
         int j = str.length() - 1;
 
         for (int i = 0; i < str.length(); i++) {
             if (str.charAt(i) != str.charAt(j))
                 return false;
+
             j--;
         }
+
         return true;
     }
 
+    // UC2: Reverse String
     public static Boolean PalindromeChecker2(String str) {
-        String reversedText = "";
+
+        String reversed = "";
+
         for (int i = str.length() - 1; i >= 0; i--) {
-            reversedText = reversedText + str.charAt(i);
+            reversed = reversed + str.charAt(i);
         }
-        return str.equals(reversedText);
+
+        return str.equals(reversed);
     }
 
-    public static Boolean PalindromeChecker3(String str1) {
+    // UC3: Char Array
+    public static Boolean PalindromeChecker3(String str) {
 
-        char[] str = str1.toCharArray();
+        char[] arr = str.toCharArray();
 
         int start = 0;
-        int end = str.length - 1;
+        int end = arr.length - 1;
 
         while (start < end) {
-            if (str[start] != str[end]) {
+
+            if (arr[start] != arr[end]) {
                 return false;
             }
+
             start++;
             end--;
         }
@@ -50,7 +85,9 @@ public class UseCase10PalindromeCheckerApp {
         return true;
     }
 
+    // UC4: Stack
     public static Boolean PalindromeChecker4(String str) {
+
         Stack<Character> stack = new Stack<>();
 
         for (int i = 0; i < str.length(); i++) {
@@ -58,6 +95,7 @@ public class UseCase10PalindromeCheckerApp {
         }
 
         for (int i = 0; i < str.length(); i++) {
+
             if (str.charAt(i) != stack.pop()) {
                 return false;
             }
@@ -66,17 +104,22 @@ public class UseCase10PalindromeCheckerApp {
         return true;
     }
 
+    // UC5: Queue + Stack
     public static Boolean PalindromeChecker5(String str) {
+
         Queue<Character> queue = new LinkedList<>();
         Stack<Character> stack = new Stack<>();
 
         for (int i = 0; i < str.length(); i++) {
+
             char ch = str.charAt(i);
+
             queue.add(ch);
             stack.push(ch);
         }
 
         while (!queue.isEmpty()) {
+
             if (queue.remove() != stack.pop()) {
                 return false;
             }
@@ -85,7 +128,9 @@ public class UseCase10PalindromeCheckerApp {
         return true;
     }
 
+    // UC6: Deque
     public static Boolean PalindromeChecker6(String str) {
+
         Deque<Character> deque = new LinkedList<>();
 
         for (int i = 0; i < str.length(); i++) {
@@ -93,6 +138,7 @@ public class UseCase10PalindromeCheckerApp {
         }
 
         while (deque.size() > 1) {
+
             char front = deque.removeFirst();
             char rear = deque.removeLast();
 
@@ -104,7 +150,7 @@ public class UseCase10PalindromeCheckerApp {
         return true;
     }
 
-    // UC8 Linked List Palindrome
+    // UC8: Linked List Palindrome
     public static Boolean PalindromeChecker8(String str) {
 
         if (str.length() == 0)
@@ -122,6 +168,7 @@ public class UseCase10PalindromeCheckerApp {
         Node fast = head;
 
         while (fast != null && fast.next != null) {
+
             slow = slow.next;
             fast = fast.next.next;
         }
@@ -130,6 +177,7 @@ public class UseCase10PalindromeCheckerApp {
         Node curr = slow;
 
         while (curr != null) {
+
             Node next = curr.next;
             curr.next = prev;
             prev = curr;
@@ -140,6 +188,7 @@ public class UseCase10PalindromeCheckerApp {
         Node second = prev;
 
         while (second != null) {
+
             if (first.data != second.data)
                 return false;
 
@@ -150,7 +199,7 @@ public class UseCase10PalindromeCheckerApp {
         return true;
     }
 
-    // UC9 Recursive Palindrome
+    // UC9: Recursion
     public static Boolean PalindromeChecker9(String str, int start, int end) {
 
         if (start >= end)
@@ -162,19 +211,20 @@ public class UseCase10PalindromeCheckerApp {
         return PalindromeChecker9(str, start + 1, end - 1);
     }
 
-    // UC10 Case-Insensitive & Space Ignored Palindrome
+    // UC10: Ignore case & spaces
     public static Boolean PalindromeChecker10(String str) {
 
-        // Normalize string
         String normalized = str.replaceAll("\\s+", "").toLowerCase();
 
         int start = 0;
         int end = normalized.length() - 1;
 
         while (start < end) {
+
             if (normalized.charAt(start) != normalized.charAt(end)) {
                 return false;
             }
+
             start++;
             end--;
         }
@@ -193,15 +243,19 @@ public class UseCase10PalindromeCheckerApp {
         System.out.println("Input text :");
         String str = sc.nextLine();
 
-        System.out.println(PalindromeChecker(str));
-        System.out.println(PalindromeChecker2(str));
-        System.out.println(PalindromeChecker3(str));
-        System.out.println(PalindromeChecker4(str));
-        System.out.println(PalindromeChecker5(str));
-        System.out.println(PalindromeChecker6(str));
-        System.out.println(PalindromeChecker8(str));
-        System.out.println(PalindromeChecker9(str, 0, str.length() - 1));
-        System.out.println(PalindromeChecker10(str));
+        System.out.println("UC1: " + PalindromeChecker1(str));
+        System.out.println("UC2: " + PalindromeChecker2(str));
+        System.out.println("UC3: " + PalindromeChecker3(str));
+        System.out.println("UC4: " + PalindromeChecker4(str));
+        System.out.println("UC5: " + PalindromeChecker5(str));
+        System.out.println("UC6: " + PalindromeChecker6(str));
+        System.out.println("UC8: " + PalindromeChecker8(str));
+        System.out.println("UC9: " + PalindromeChecker9(str, 0, str.length() - 1));
+        System.out.println("UC10: " + PalindromeChecker10(str));
+
+        // UC11 OOP Service
+        PalindromeChecker service = new PalindromeChecker();
+        System.out.println("UC11: " + service.checkPalindrome(str));
 
         sc.close();
     }
